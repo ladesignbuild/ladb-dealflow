@@ -22,6 +22,7 @@ header.top{padding:44px 0 22px}
 header.top .eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 header.top h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:8px 0 6px}
 header.top p{margin:0;color:var(--mute);max-width:640px}
+header.top .brand-logo{display:block;height:32px;width:auto;margin:0 0 14px}
 
 /* summary bar */
 .sumbar{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
@@ -124,6 +125,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 60px}
 }
 @media(max-width:640px){
   .wrap{padding:0 14px}
+  header.top .brand-logo{height:24px;margin-bottom:10px}
   section.card{padding:20px 16px}
   .g2,.g3,.g4{grid-template-columns:1fr}
   .ld{grid-template-columns:repeat(2,1fr)!important}
@@ -137,6 +139,83 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 60px}
   .scen{grid-template-columns:1fr}
   .row{flex-wrap:wrap}
 }
+
+/* tabs, comps, deals — additive only */
+.tabs{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.tabs-l,.tabs-r{display:flex;gap:2px}
+.tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;font-size:14px;font-weight:400;color:var(--mute);cursor:pointer;letter-spacing:.01em}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+body.view-comps .sumbar,body.view-pipeline .sumbar,
+body.view-comps .actions,body.view-pipeline .actions,
+body.view-comps #main,body.view-pipeline #main,
+body.view-comps footer,body.view-pipeline footer{display:none}
+.panel{display:none;padding:22px 0 8px}
+body.view-comps #panel-comps,body.view-pipeline #panel-pipeline{display:block}
+.panel .ph{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.panel .ph h2{font-size:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat .k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stat .v{font-size:26px;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.comp-note{color:var(--mute);font-size:13px;margin:0 0 14px}
+.comp-src{font-size:12px;color:var(--mute);margin:12px 0 0}
+.ct{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ct table{width:100%}
+.ct th,.ct td{padding:12px 14px}
+.ct td a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.ct td a:hover{text-decoration:underline}
+.ct .addr{text-align:left;font-weight:400}
+.ct .miss{color:var(--mute)}
+.ct .fn{font-size:12px;color:var(--mute);margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.ph-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.subtle{font-size:12.5px;color:var(--mute);margin:0 0 16px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:0 0 14px}
+.deal h3{font-size:22px;margin:0 0 8px}
+.deal .meta{display:flex;flex-wrap:wrap;gap:14px 22px;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.deal .meta span{color:var(--mute);font-size:13px}
+.deal .meta b{color:var(--ink);font-weight:500;font-family:var(--serif)}
+.deal .notes{margin:8px 0 14px;color:var(--ink)}
+.deal .rev{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:4px}
+.deal .who{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+.seg button{appearance:none;border:0;background:transparent;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--mute)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button.ok[aria-pressed="true"]{background:var(--pos);color:#fff}
+.seg button.no[aria-pressed="true"]{background:var(--neg);color:#fff}
+.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#e8f6ee;color:var(--pos);border-radius:980px;padding:4px 10px;margin-left:8px;vertical-align:middle}
+.deal .rowbtns{display:flex;gap:8px;margin-top:14px}
+details.arch{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+details.arch>summary{cursor:pointer;list-style:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:4px 0}
+details.arch>summary::-webkit-details-marker{display:none}
+details.arch .deal{opacity:.62;background:var(--soft)}
+.deal-form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:0 0 18px;display:none}
+.deal-form.open{display:block}
+.deal-form h3{font-size:22px;margin:0 0 14px}
+@media(max-width:640px){
+  .tabs{margin-top:16px}
+  .tab{padding:10px 10px;font-size:13px}
+  .stats{grid-template-columns:1fr;gap:8px}
+  .stat .v{font-size:22px}
+  .deal .rev{grid-template-columns:1fr}
+  .ct th,.ct td{padding:10px 10px;font-size:13px}
+}
+
+
+#comp-fn-m{display:none}
+.comp-cards{display:none;flex-direction:column;gap:10px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.cc h3{font-size:18px;margin:0 0 6px}
+.cc .ln{font-variant-numeric:tabular-nums;color:var(--ink);margin:0 0 4px}
+.cc .ln span{color:var(--mute)}
+.cc a{color:var(--accent);text-decoration:none;font-size:13px}
+@media(max-width:640px){
+  .ct.wide{display:none}
+  .comp-cards{display:flex}
+  #comp-fn-m{display:block;padding:10px 4px}
+}
+
 </style>
 </head>
 <body>
@@ -149,11 +228,44 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 60px}
 
 <div class="wrap">
   <header class="top">
+    <img class="brand-logo" alt="LA Design Build" width="218" height="32" src="data:image/webp;base64,UklGRlgHAABXRUJQVlA4TEsHAAAvK8EKEBehEJIkZ/b9cd7kWXLY1VDbSFKziP67IqYRUm+Xcds2kgjMb6qYprb/EvZ574pxJMlpNgDBV2kpR8XEYGamtwOguv7ND3+wQTpiI6gi4s9hzK8CjMFB0CvgQnnv194a62U2Le3SeVN7XfjvA3hjG8jgAVNswqxJ5PeVOPTdhzfIkm03biOJ1DxL7HiQ7NjS/ldpAiBFJl35BCL6L1Gy3bptDmQkesS9IigSoPoFyf/KTKPzPvk99n27bgdQ8JQH8+Gj7PlgfspqbTOQsSj9rBgSt65KFoL9QdGXNWXtaKJRpplOx0i8tgdlz+8jyOciV1kB9+vHfDBWz00uVtXtgHQZax+veEZMOiNsolrlRlF/dGJjYS6nOCxpxqzLSKxX0mzj7+fZQNvvp2DI1YWfqYbQWqnzqMxhmus4iL3dmDgOyOM8QN45TEg6gjY8zFKYKDs6U+m/HwLz1xZ/h8OheSEYJBA5sEwDlWkZg7nJuU9iIk9wRm5we56V+r7fPpf8DKcLUq2EoU3MLMwyNOCXtEsiWVS+iYkTt2sA+ymuJalVILCNdlPFb4bfdsKQd2xMQCaSMTTcKat8+M3watl+jcsdA1gWGi5UxkIJMX1dViWPxsHwEeNQM40DjzNxs11TVtx9dJjhYwYpGxckuWyHMzzsj9VyfO/MhwWrkAMo2JmFvThej1W21xHQ6RqmDygmlQ6NfNAN/q0WIFsk7yimAk9ejNWU2ccGLF0DtcItTCxnSwNCPxVWkogUkz9P6wAPq+DlGEHBZLNbBRsJFV1o7yQccB6UBj/MoentF1eQJdfE3UhFDA8ppUYVxgNRVHfpCUorY8o0oXg85x5RWL+u2LZg5PARbDPUzkoHZsw+Bi+cc5Ux6H9Mprj/UquGc84EhNNNm4K+jhohIx3nrAlNIosv9w/yisEDf8CfB0KXuFehNigiUqYZK12Pw9gIkVobGzipJ8MLSLCldzFlCvTzmktwKeVgZIqaKw1uo/bkaT9yRGCHobk/eL1egqG6BDVlj0uGGFQ4f1ZI7mj/PDcJc29D0CWEGlW6qIFaGM5SZQ7HGmpbQJx59sGAXnl5JhHYqBznWMO5BTCIoP4yxHONJsu0NkUjcA2DRT0rhYvC0hJlMOnIJGgB6eNI5SbrY7O24kI0AkZQbKGcQOgCz4GqYNyzI2FyTUZjsj8aFLl8RjRZnhWGZnYUdwNFQ6yAEL279a1D73sSg91RZnyHosWTIBGVJhZLxkxNupxrOH+0iqxIjDWHmzQxzII4kw6OGVRWoGtfHkk81gRxhNoZUONookV6HenwlH2sdBS0gsZGlopMiimwWiqyBeng0062hTd8eUdjI/rGLQzoYR3ITHbJJILD5GUFrKwY91MB1Rdz1c3hIJRRZBaP9Q0WuD0i8O2A70HQDT7zIccjezRchpmUJtLiPqjzwuuLjtXOo1/fEVwUUKstwyTCBqn7YfBEVBEi+RDY9QFgtpvcI7tgdeic+NgUeYeyokEt0FG/pN3PckQyK/tPd2deSxQq5iW+NrUFMYk5GE4cDgPV7q9f4FTnSR0I6lb0OagFn8KOmKo66XQExyu4+De4yZNRhwLXRlIjNMVkjV3WZ/rjZzeazOu063A4+Ingn+t0kXhi8oDMmWKWDuXAinyK4W0trUi9JEyl13py1QvaVS9EcOZmL8TIE7NdzruLdw7s9b47J+q/eRygTURbhgOU2bJ41FYzGhJGMMljWhd4TE796tBwvIlLnkL30XsAmA9Cuw/OnF0NuOE1MLyEwF0wZpACpg0RWOkSSrm06NluCaczJnfwjWi8vpFxBLdfLXeDn+fLjvbl7PoGrNnxfghw7ysUHgxGyHJ2p+w7a23FoHBCK25jChdviNWwdAAjH3UPkmkWcn2DSJElzRu0bhbq8Ds5gO2PixAvJg/wlvJ+oE+QtSB+Ab33y/U8qqEiwszsWJQ5/b5bM2Fpj8XaTTX9KE1qPyXxuEs7LSwtUNl5rseiuwnnmOnF1K87uYwtdqHo0+qn2QFy38AaYwCHxy9RAHpOaE9DNyt+3M2Rp1aIoNDlBxE5Bp2WxW/tmoXYdEl9URkK2NCoWQ8YMtT6t0Br1zAufJoKj4qNdq848qRDoaVYKFFLrihFORJkKlKq3zsRbuEQIqpNKh3YwYg8EmzfX1Tcdgn3TuQir/flLEWeOM8wS4+/NBBF7UrdTEv08tZQ6VyOHmzvd208d3UpTTf71KEhkAfdpjv8bpHNJOtp+ImD/ALSbjs0z3oHd7iBBRsvuGsOhuAgZS+DELYYr5RwrJuSW/c7XGlKoMYh36MGxmBlTL3lHYg2OXbaPG59f27yeB5I4EEohYFxBeF4Pzbh90eS8f4+77zX7v0HDB3+s1hT4HUQKo/+u1BlZA8eUlCf/THwqPnJzFC1fxgmkAs2k0nMUFgN6fQ3wfV+Hf1XzrRN/jRW0sVVWid/HOtwPSbCffLnMSNNkTNL0//uf4sBAA==">
     <div class="eyebrow">LA Design Build · Armin Missaghi</div>
     <h1>Partnership Deal Model</h1>
     <p>Armin builds, Dara finances. Edit any number below. Everything recalculates as you type, and the Recalculate button forces a full refresh.</p>
   </header>
+
+  <nav class="tabs" aria-label="Page sections">
+    <div class="tabs-l"><button class="tab" type="button" data-tab="model" aria-selected="true">Model</button></div>
+    <div class="tabs-r">
+      <button class="tab" type="button" data-tab="comps" aria-selected="false">Comps</button>
+      <button class="tab" type="button" data-tab="deals" aria-selected="false">Deals</button>
+    </div>
+  </nav>
   <main id="main"></main>
+  <section class="panel" id="panel-comps" aria-label="Comps">
+    <div class="ph"><h2>Comps</h2></div>
+    <p class="comp-note" id="comp-criteria"></p>
+    <div class="stats" id="comp-stats"></div>
+    <div class="ct wide"><div class="scroll"><table id="comp-table"></table></div><p class="fn" id="comp-fn" hidden></p></div>
+    <div class="comp-cards" id="comp-cards"></div>
+    <p class="fn" id="comp-fn-m" hidden></p>
+    <p class="comp-src" id="comp-src"></p>
+  </section>
+  <section class="panel" id="panel-pipeline" aria-label="Deals">
+    <div class="ph">
+      <h2>Deals</h2>
+      <div class="ph-actions">
+        <button class="btn" type="button" id="deal-add">Add Deal</button>
+        <button class="btn line" type="button" id="deal-export">Export JSON</button>
+        <button class="btn line" type="button" id="deal-import">Import JSON</button>
+        <input type="file" id="deal-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <p class="subtle">Proposed land deals for Armin and Dara to review. Saved on this device; shared sync coming.</p>
+    <div class="deal-form" id="deal-form"></div>
+    <div id="deal-active"></div>
+    <details class="arch" id="deal-arch"><summary id="deal-arch-sum">Archived deals</summary><div id="deal-arch-list"></div></details>
+  </section>
   <div class="actions">
     <button class="btn big" id="recalc" type="button">Recalculate</button>
     <button class="btn sec" id="reset" type="button">Reset to defaults</button>
@@ -161,6 +273,161 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 60px}
   <footer>Illustrative model. Every default is an assumption to edit, not a quote or advice. Edits stay in this browser.</footer>
 </div>
 
+<script type="application/json" id="comps-data">
+{
+  "updated": "2026-12-04",
+  "sourceNote": "Updated Dec 4, 2026 \u00b7 Source: Redfin",
+  "area": "Pacific Palisades, CA 90272",
+  "criteria": "Sold single-family homes, year built 2018 or later (or clearly new construction), last 24 months. No condos, townhomes, multifamily, or land.",
+  "comps": [
+    {
+      "address": "1362 Bella Oceana Vis, Pacific Palisades, CA 90272",
+      "soldDate": "2026-11-30",
+      "soldPrice": 17000000,
+      "livingSf": 10934,
+      "psf": 1555,
+      "yearBuilt": 2021,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1362-Bella-Oceana-Vis-90272/home/6845405"
+    },
+    {
+      "address": "16680 Charmel Ln, Pacific Palisades, CA 90272",
+      "soldDate": "2026-10-28",
+      "soldPrice": 18500000,
+      "livingSf": null,
+      "psf": null,
+      "yearBuilt": 2024,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/16680-Charmel-Ln-90272/home/12286128",
+      "note": "Redfin and MLS did not publish living square footage, so this row is excluded from the median and range. Palisadian-Post (Nov 6, 2026) described the house as more than 9,200 sq ft."
+    },
+    {
+      "address": "16966 Livorno Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-10-14",
+      "soldPrice": 3350000,
+      "livingSf": 2600,
+      "psf": 1288,
+      "yearBuilt": 2026,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/16966-Livorno-Dr-90272/home/6843036"
+    },
+    {
+      "address": "14816 Drummond St, Pacific Palisades, CA 90272",
+      "soldDate": "2026-08-31",
+      "soldPrice": 3005000,
+      "livingSf": 2343,
+      "psf": 1283,
+      "yearBuilt": 2026,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/14816-Drummond-St-90272/home/6846753"
+    },
+    {
+      "address": "16045 Northfield St, Pacific Palisades, CA 90272",
+      "soldDate": "2026-08-17",
+      "soldPrice": 4750000,
+      "livingSf": 4130,
+      "psf": 1150,
+      "yearBuilt": 2018,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/16045-Northfield-St-90272/home/6842037"
+    },
+    {
+      "address": "1480 Capri Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-07-14",
+      "soldPrice": 18000000,
+      "livingSf": 9239,
+      "psf": 1948,
+      "yearBuilt": 2021,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1480-Capri-Dr-90272/home/6847022"
+    },
+    {
+      "address": "17335 Tramonto Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-05-29",
+      "soldPrice": 6600000,
+      "livingSf": 7328,
+      "psf": 901,
+      "yearBuilt": 2020,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/17335-Tramonto-Dr-90272/home/22695061"
+    },
+    {
+      "address": "1220 Corsica Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-03-16",
+      "soldPrice": 17800000,
+      "livingSf": 10293,
+      "psf": 1729,
+      "yearBuilt": 2025,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1220-Corsica-Dr-90272/home/6839428"
+    },
+    {
+      "address": "1026 Corsica Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-01-23",
+      "soldPrice": 13855000,
+      "livingSf": 7848,
+      "psf": 1765,
+      "yearBuilt": 2022,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1026-Corsica-Dr-90272/home/6839495"
+    },
+    {
+      "address": "1529 Amalfi Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2026-01-23",
+      "soldPrice": 18800000,
+      "livingSf": 9351,
+      "psf": 2010,
+      "yearBuilt": 2021,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1529-Amalfi-Dr-90272/home/176551317"
+    },
+    {
+      "address": "16021 Northfield St, Pacific Palisades, CA 90272",
+      "soldDate": "2026-01-21",
+      "soldPrice": 5184420,
+      "livingSf": 4551,
+      "psf": 1139,
+      "yearBuilt": 2020,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/16021-Northfield-St-90272/home/6842034"
+    },
+    {
+      "address": "211 Alma Real Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2025-10-31",
+      "soldPrice": 22610000,
+      "livingSf": 9220,
+      "psf": 2452,
+      "yearBuilt": 2019,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/211-Alma-Real-Dr-90272/home/6841074"
+    },
+    {
+      "address": "1057 Corsica Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2025-09-08",
+      "soldPrice": 13044518,
+      "livingSf": 6000,
+      "psf": 2174,
+      "yearBuilt": 2020,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/1057-Corsica-Dr-90272/home/6839487"
+    },
+    {
+      "address": "755 Napoli Dr, Pacific Palisades, CA 90272",
+      "soldDate": "2025-08-05",
+      "soldPrice": 15814139,
+      "livingSf": 10603,
+      "psf": 1491,
+      "yearBuilt": 2023,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/755-Napoli-Dr-90272/home/6839598"
+    },
+    {
+      "address": "13817 W Sunset Blvd, Pacific Palisades, CA 90272",
+      "soldDate": "2025-07-15",
+      "soldPrice": 9400000,
+      "livingSf": 6528,
+      "psf": 1440,
+      "yearBuilt": 2019,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/13817-W-Sunset-Blvd-90272/home/6846918"
+    },
+    {
+      "address": "724 Greentree Rd, Pacific Palisades, CA 90272",
+      "soldDate": "2025-05-07",
+      "soldPrice": 12550000,
+      "livingSf": 4020,
+      "psf": 3122,
+      "yearBuilt": 2019,
+      "url": "https://www.redfin.com/CA/Pacific-Palisades/724-Greentree-Rd-90272/home/6840096"
+    }
+  ]
+}
+</script>
 <script>
 /*CALC_START*/
 const DEFAULTS = {
@@ -505,6 +772,214 @@ update();
   try{ if(window.LISTING_DATA) applyJson(window.LISTING_DATA);
     const m=location.hash.match(/listing=([^&]+)/); if(m) applyJson(decodeURIComponent(m[1])); }catch(e){}
 })();
+
+
+/* ---- Comps + Deals (does not touch the model calculator) ---- */
+(function(){
+  const COMPS = JSON.parse(document.getElementById('comps-data').textContent);
+  const usd0 = n => '$'+Math.round(n).toLocaleString('en-US');
+  const fmtD = iso => {
+    if(!iso) return '—';
+    const [y,m,d]=iso.split('-').map(Number);
+    return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  };
+  function median(arr){
+    const a=arr.slice().sort((x,y)=>x-y); if(!a.length) return null;
+    const mid=Math.floor(a.length/2); return a.length%2?a[mid]:(a[mid-1]+a[mid])/2;
+  }
+  function renderComps(){
+    const rows=(COMPS.comps||[]).slice().sort((a,b)=> (b.soldDate||'').localeCompare(a.soldDate||''));
+    const psfs=rows.map(r=>r.livingSf&&r.soldPrice? (r.psf!=null?r.psf:Math.round(r.soldPrice/r.livingSf)) : null).filter(v=>v!=null);
+    const med=median(psfs), lo=psfs.length?Math.min(...psfs):null, hi=psfs.length?Math.max(...psfs):null;
+    document.getElementById('comp-criteria').textContent=COMPS.criteria||'';
+    document.getElementById('comp-src').textContent=COMPS.sourceNote||'';
+    document.getElementById('comp-stats').innerHTML=
+      `<div class="stat"><div class="k">Sold comps</div><div class="v">${rows.length}</div></div>`+
+      `<div class="stat"><div class="k">Median $/sf</div><div class="v">${med==null?'—':usd0(med)}</div></div>`+
+      `<div class="stat"><div class="k">$/sf range</div><div class="v">${lo==null?'—':usd0(lo)+' – '+usd0(hi)}</div></div>`;
+    let notes=[];
+    let html='<tr><th style="text-align:left">Address</th><th>Sold</th><th>Price</th><th>Living sf</th><th>$/sf</th><th>Year built</th><th></th></tr>';
+    rows.forEach((r,i)=>{
+      const psf=r.livingSf&&r.soldPrice?(r.psf!=null?r.psf:Math.round(r.soldPrice/r.livingSf)):null;
+      const mark=r.note?`<sup>${notes.push(r.note)}</sup>`:'';
+      const href=(r.url||'').replace(/"/g,'%22');
+      html+=`<tr>
+        <td class="addr">${r.address||''}${mark}</td>
+        <td>${fmtD(r.soldDate)}</td>
+        <td>${r.soldPrice!=null?usd0(r.soldPrice):'—'}</td>
+        <td class="${r.livingSf?'' :'miss'}">${r.livingSf?Number(r.livingSf).toLocaleString('en-US'):'—'}</td>
+        <td class="${psf?'' :'miss'}">${psf?usd0(psf):'—'}</td>
+        <td>${r.yearBuilt||'—'}</td>
+        <td>${href?`<a href="${href}" target="_blank" rel="noopener">Redfin ↗</a>`:''}</td>
+      </tr>`;
+    });
+    document.getElementById('comp-table').innerHTML=html;
+    document.getElementById('comp-cards').innerHTML=rows.map((r,i)=>{
+      const psf=r.livingSf&&r.soldPrice?(r.psf!=null?r.psf:Math.round(r.soldPrice/r.livingSf)):null;
+      const mark=r.note?`<sup>${notes.indexOf(r.note)+1}</sup>`:'';
+      const href=(r.url||'').replace(/"/g,'%22');
+      return `<article class="cc"><h3>${r.address||''}${mark}</h3>
+        <p class="ln"><span>Sold</span> ${fmtD(r.soldDate)}${r.yearBuilt?' · built '+r.yearBuilt:''}</p>
+        <p class="ln">${r.soldPrice!=null?usd0(r.soldPrice):'—'} · ${r.livingSf?Number(r.livingSf).toLocaleString('en-US')+' sf':'sf —'} · ${psf?usd0(psf)+'/sf':'$/sf —'}</p>
+        ${href?`<a href="${href}" target="_blank" rel="noopener">Redfin ↗</a>`:''}</article>`;
+    }).join('');
+    const fn=document.getElementById('comp-fn');
+    const fnm=document.getElementById('comp-fn-m');
+    if(notes.length){ const t=notes.map((n,i)=>`<span>${i+1}. ${n}</span>`).join('<br>'); fn.hidden=false; fn.innerHTML=t; fnm.hidden=false; fnm.innerHTML=t; }
+    else { fn.hidden=true; fnm.hidden=true; fn.textContent=''; fnm.textContent=''; }
+  }
+
+  const PipelineStore = {
+    key: 'ladb-pipeline-v1',
+    async load(){
+      try{ const raw=localStorage.getItem(this.key); if(raw) return JSON.parse(raw); }catch(e){}
+      return null;
+    },
+    async save(data){
+      try{ localStorage.setItem(this.key, JSON.stringify(data)); }catch(e){}
+    }
+  };
+  const SEED = [{
+    id: 'seed-1339-chautauqua',
+    address: '1339 N Chautauqua Blvd, Pacific Palisades, CA 90272',
+    price: 2350000,
+    priceKind: 'offer',
+    lotSf: null,
+    notes: 'Offer sent Dec 4, 2026.',
+    url: '',
+    armin: '',
+    dara: ''
+  }];
+  let deals = [];
+  function rejected(d){ return d.armin==='disliked' || d.dara==='disliked'; }
+  function bothLiked(d){ return d.armin==='liked' && d.dara==='liked'; }
+  function nid(){ return 'd-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+  const KINDS={asking:'Asking',offer:'Offer',est:'Est. value'};
+  function seg(who,d){
+    const v=d[who]||'';
+    const bt=(val,cls,lab)=>`<button type="button" class="${cls}" data-rev="${d.id}:${who}:${val}" aria-pressed="${v===val?'true':'false'}">${lab}</button>`;
+    return `<div><div class="who">${who==='armin'?'Armin':'Dara'}</div><div class="seg">${bt('liked','ok','Liked')}${bt('disliked','no','Disliked')}${bt('study','','Study More')}</div></div>`;
+  }
+  function card(d){
+    const price=d.price!=null?usd0(d.price):'—';
+    const kind=KINDS[d.priceKind]||'Price';
+    const lot=d.lotSf?Number(d.lotSf).toLocaleString('en-US')+' lot sf':'Lot size —';
+    const link=d.url&&/^https?:\/\//i.test(d.url)?`<a href="${String(d.url).replace(/"/g,'%22')}" target="_blank" rel="noopener">Listing ↗</a>`:'';
+    const badge=bothLiked(d)?'<span class="badge">Approved by both</span>':'';
+    return `<article class="deal" data-id="${d.id}">
+      <h3>${d.address||'Untitled deal'}${badge}</h3>
+      <div class="meta"><span>${kind} <b>${price}</b></span><span>${lot}</span>${link?`<span>${link}</span>`:''}</div>
+      ${d.notes?`<p class="notes">${d.notes}</p>`:''}
+      <div class="rev">${seg('armin',d)}${seg('dara',d)}</div>
+      <div class="rowbtns"><button class="btn sec" type="button" data-edit="${d.id}">Edit</button><button class="btn sec" type="button" data-del="${d.id}">Delete</button></div>
+    </article>`;
+  }
+  async function persist(){ await PipelineStore.save({version:1,deals}); }
+  function renderPipeline(){
+    const active=deals.filter(d=>!rejected(d));
+    const arch=deals.filter(rejected);
+    document.getElementById('deal-active').innerHTML=active.map(card).join('')||'<p class="subtle">No active deals. Add one to start a review.</p>';
+    document.getElementById('deal-arch-list').innerHTML=arch.map(card).join('')||'<p class="subtle">No archived deals.</p>';
+    document.getElementById('deal-arch-sum').textContent='Archived deals ('+arch.length+')';
+    bindCards();
+  }
+  function bindCards(){
+    document.querySelectorAll('#panel-pipeline [data-rev]').forEach(b=>b.addEventListener('click',async()=>{
+      const [id,who,val]=b.dataset.rev.split(':');
+      const d=deals.find(x=>x.id===id); if(!d) return;
+      d[who]=d[who]===val?'':val;
+      await persist(); renderPipeline();
+    }));
+    document.querySelectorAll('#panel-pipeline [data-edit]').forEach(b=>b.addEventListener('click',()=>openForm(deals.find(x=>x.id===b.dataset.edit))));
+    document.querySelectorAll('#panel-pipeline [data-del]').forEach(b=>b.addEventListener('click',async()=>{
+      const d=deals.find(x=>x.id===b.dataset.del); if(!d) return;
+      if(!confirm('Delete '+((d.address)||'this deal')+'?')) return;
+      deals=deals.filter(x=>x.id!==d.id); await persist(); renderPipeline();
+    }));
+  }
+  function openForm(d){
+    const f=document.getElementById('deal-form');
+    const e=d||{id:'',address:'',price:'',priceKind:'asking',lotSf:'',notes:'',url:''};
+    f.classList.add('open');
+    f.innerHTML=`<h3>${d?'Edit deal':'New deal'}</h3>
+      <div class="grid g2">
+        <label class="fld" style="grid-column:1/-1"><span class="lb">Property address</span><span class="inp"><input id="df-address" value="${(e.address||'').replace(/"/g,'&quot;')}" placeholder="Street, city, ZIP"></span></label>
+        <label class="fld"><span class="lb">Price</span><span class="inp"><i>$</i><input id="df-price" inputmode="decimal" value="${e.price!=null&&e.price!==''?Number(e.price).toLocaleString('en-US'):''}"></span></label>
+        <label class="fld"><span class="lb">Price type</span><span class="inp"><select id="df-kind"><option value="asking">Asking</option><option value="offer">Offer</option><option value="est">Est. value</option></select></span></label>
+        <label class="fld"><span class="lb">Lot size</span><span class="inp"><input id="df-lot" inputmode="decimal" value="${e.lotSf||''}"><i>sf</i></span></label>
+        <label class="fld"><span class="lb">Listing URL</span><span class="inp"><input id="df-url" value="${(e.url||'').replace(/"/g,'&quot;')}" placeholder="https://"></span></label>
+        <label class="fld" style="grid-column:1/-1"><span class="lb">Notes</span><span class="inp"><input id="df-notes" value="${(e.notes||'').replace(/"/g,'&quot;')}"></span></label>
+      </div>
+      <div class="rowbtns"><button class="btn" type="button" id="df-save">Save</button><button class="btn line" type="button" id="df-cancel">Cancel</button></div>`;
+    f.querySelector('#df-kind').value=e.priceKind||'asking';
+    f.querySelector('#df-cancel').onclick=()=>{f.classList.remove('open');f.innerHTML='';};
+    f.querySelector('#df-save').onclick=async()=>{
+      const addr=f.querySelector('#df-address').value.trim();
+      if(!addr){alert('Add an address.');return;}
+      const priceRaw=f.querySelector('#df-price').value.replace(/[^0-9.]/g,'');
+      const lotRaw=f.querySelector('#df-lot').value.replace(/[^0-9.]/g,'');
+      const rec={
+        id:d?d.id:nid(),
+        address:addr,
+        price:priceRaw===''?null:Number(priceRaw),
+        priceKind:f.querySelector('#df-kind').value,
+        lotSf:lotRaw===''?null:Number(lotRaw),
+        notes:f.querySelector('#df-notes').value.trim(),
+        url:f.querySelector('#df-url').value.trim(),
+        armin:d?d.armin:'',
+        dara:d?d.dara:''
+      };
+      if(d){ const i=deals.findIndex(x=>x.id===d.id); if(i>=0) deals[i]=rec; else deals.unshift(rec); }
+      else deals.unshift(rec);
+      await persist(); f.classList.remove('open'); f.innerHTML=''; renderPipeline();
+    };
+  }
+
+  function showTab(name){
+    let tab=['model','comps','pipeline','deals'].includes(name)?name:'model';
+    if(tab==='pipeline') tab='deals';
+    const view=tab==='deals'?'pipeline':tab;
+    document.body.classList.remove('view-comps','view-pipeline');
+    if(view!=='model') document.body.classList.add('view-'+view);
+    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', (b.dataset.tab===tab || (tab==='deals' && b.dataset.tab==='pipeline'))?'true':'false'));
+    const hash=tab==='model'?'':('#'+tab);
+    if(location.hash!==hash && !location.hash.startsWith('#listing=')){
+      history.replaceState(null,'',location.pathname+location.search+hash);
+    }
+  }
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab==='pipeline'?'deals':b.dataset.tab)));
+  window.addEventListener('hashchange',()=>{
+    const h=(location.hash||'').replace(/^#/,'').split('=')[0];
+    if(h==='comps'||h==='pipeline'||h==='deals'||h==='model'||h==='') showTab(h||'model');
+  });
+
+  document.getElementById('deal-add').addEventListener('click',()=>openForm(null));
+  document.getElementById('deal-export').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({version:1,deals},null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ladb-deals.json'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  });
+  document.getElementById('deal-import').addEventListener('click',()=>document.getElementById('deal-file').click());
+  document.getElementById('deal-file').addEventListener('change',async ev=>{
+    const file=ev.target.files&&ev.target.files[0]; ev.target.value=''; if(!file) return;
+    try{
+      const data=JSON.parse(await file.text());
+      const list=Array.isArray(data)?data:(data.deals||[]);
+      if(!Array.isArray(list)) throw new Error('bad');
+      if(!confirm('Replace the deals on this device with '+list.length+' deal'+(list.length===1?'':'s')+'?')) return;
+      deals=list; await persist(); renderPipeline();
+    }catch(e){ alert('That file is not valid deals JSON.'); }
+  });
+
+  renderComps();
+  PipelineStore.load().then(stored=>{
+    deals=(stored&&Array.isArray(stored.deals)&&stored.deals.length)?stored.deals:SEED.map(x=>({...x}));
+    renderPipeline();
+  });
+  const initial=(location.hash||'').replace(/^#/,'').split('=')[0];
+  if(initial==='comps'||initial==='pipeline'||initial==='deals') showTab(initial);
+})();
+
 </script>
 </body>
 </html>
